@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solo · Kapoot!</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" data-logo></a>
+    <div class="meta">
+      <span id="meta-title"></span>
+      <span id="meta-progress"></span>
+      <span class="score chip" id="meta-score" style="animation:none">0</span>
+    </div>
+  </header>
+
+  <section id="s-loading" class="screen center active"><div class="spinner" aria-label="Loading"></div></section>
+
+  <section id="s-start" class="screen center">
+    <div class="stack" style="align-items:center; gap:18px; max-width:560px">
+      <span class="muted big">🎯 Solo practice</span>
+      <h1 id="start-title" class="huge"></h1>
+      <p id="start-desc" class="muted"></p>
+      <p id="start-best" class="streak"></p>
+      <button id="btn-go" class="btn btn-pop btn-lg" type="button">Start</button>
+    </div>
+  </section>
+
+  <section id="s-intro" class="screen center">
+    <div class="stack" style="align-items:center; gap:24px; width:100%">
+      <span id="intro-num" class="muted big"></span>
+      <h1 id="intro-text" class="huge"></h1>
+      <span id="intro-tag" class="streak"></span>
+      <div id="intro-progress" class="progress"><div></div></div>
+    </div>
+  </section>
+
+  <section id="s-question" class="screen">
+    <div class="wrap stack" style="flex:1; width:100%">
+      <div class="q-head"><div id="q-text" class="q-text"></div></div>
+      <div class="q-middle">
+        <div id="q-timer" class="timer"><span></span></div>
+        <div id="q-media" class="q-media"></div>
+        <div class="stat"><div id="q-feedback" class="n"></div><div id="q-feedback-l" class="l"></div></div>
+      </div>
+      <div id="q-answers" class="answers"></div>
+      <div class="row"><span id="q-note" class="muted"></span><span class="spacer"></span><button id="btn-next" class="btn btn-pop btn-lg" type="button" hidden>Next</button></div>
+    </div>
+  </section>
+
+  <section id="s-done" class="screen">
+    <div class="wrap stack" style="width:100%">
+      <div class="stack" style="align-items:center; text-align:center">
+        <div style="font-size:4rem" id="done-icon" aria-hidden="true"></div>
+        <h1 id="done-score" class="huge"></h1>
+        <p id="done-summary" class="muted big"></p>
+        <p id="done-best" class="streak"></p>
+        <div class="row" style="justify-content:center">
+          <button id="btn-again" class="btn btn-pop" type="button">Play again</button>
+          <a class="btn btn-ghost" href="/host#library">Back to library</a>
+        </div>
+      </div>
+      <h2>Review</h2>
+      <div class="table-wrap"><table id="review"></table></div>
+    </div>
+  </section>
+
+  <script src="/js/scoring.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/solo.js"></script>
+</body>
+</html>

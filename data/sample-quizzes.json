@@ -1,0 +1,50 @@
+[
+  {
+    "title": "World Geography Sprint",
+    "description": "Capitals, oceans and record-breakers. A quick warm-up for any class.",
+    "questions": [
+      { "type": "quiz", "text": "What is the capital of Australia?", "timeLimit": 20, "points": "standard",
+        "answers": [ { "text": "Sydney" }, { "text": "Canberra", "correct": true }, { "text": "Melbourne" }, { "text": "Perth" } ] },
+      { "type": "quiz", "text": "Which is the largest ocean on Earth?", "timeLimit": 20, "points": "standard",
+        "answers": [ { "text": "Atlantic" }, { "text": "Indian" }, { "text": "Pacific", "correct": true }, { "text": "Arctic" } ] },
+      { "type": "truefalse", "text": "The Nile flows north into the Mediterranean Sea.", "timeLimit": 20, "points": "standard",
+        "answers": [ { "text": "True", "correct": true }, { "text": "False" } ] },
+      { "type": "quiz", "text": "Which country has the most natural lakes?", "timeLimit": 20, "points": "double",
+        "answers": [ { "text": "Canada", "correct": true }, { "text": "Russia" }, { "text": "Finland" }, { "text": "USA" } ] },
+      { "type": "quiz", "text": "Mount Kilimanjaro is in which country?", "timeLimit": 20, "points": "standard",
+        "answers": [ { "text": "Kenya" }, { "text": "Tanzania", "correct": true }, { "text": "Uganda" }, { "text": "Ethiopia" } ] },
+      { "type": "truefalse", "text": "Iceland is covered by more ice than Greenland.", "timeLimit": 10, "points": "standard",
+        "answers": [ { "text": "True", "correct": false }, { "text": "False", "correct": true } ] }
+    ]
+  },
+  {
+    "title": "Science Snacks",
+    "description": "Bite-sized questions about space, chemistry and the human body.",
+    "questions": [
+      { "type": "quiz", "text": "What gas do plants absorb from the air for photosynthesis?", "timeLimit": 20, "points": "standard",
+        "answers": [ { "text": "Oxygen" }, { "text": "Nitrogen" }, { "text": "Carbon dioxide", "correct": true }, { "text": "Helium" } ] },
+      { "type": "quiz", "text": "Which planet has the shortest day?", "timeLimit": 20, "points": "standard",
+        "answers": [ { "text": "Earth" }, { "text": "Jupiter", "correct": true }, { "text": "Mercury" }, { "text": "Mars" } ] },
+      { "type": "truefalse", "text": "Sound travels faster in water than in air.", "timeLimit": 20, "points": "standard",
+        "answers": [ { "text": "True", "correct": true }, { "text": "False" } ] },
+      { "type": "quiz", "text": "How many bones are in the adult human body?", "timeLimit": 30, "points": "standard",
+        "answers": [ { "text": "186" }, { "text": "206", "correct": true }, { "text": "226" }, { "text": "306" } ] },
+      { "type": "quiz", "text": "Which of these are noble gases? (more than one is right)", "timeLimit": 30, "points": "double",
+        "answers": [ { "text": "Neon", "correct": true }, { "text": "Chlorine" }, { "text": "Argon", "correct": true }, { "text": "Hydrogen" } ] }
+    ]
+  },
+  {
+    "title": "Team Icebreaker",
+    "description": "No wrong answers - polls to get a meeting or a new team talking.",
+    "questions": [
+      { "type": "poll", "text": "Coffee or tea?", "timeLimit": 15,
+        "answers": [ { "text": "Coffee" }, { "text": "Tea" }, { "text": "Both!" }, { "text": "Neither" } ] },
+      { "type": "poll", "text": "Your ideal way to spend a Friday night?", "timeLimit": 20,
+        "answers": [ { "text": "Out with friends" }, { "text": "Couch + a series" }, { "text": "A good book" }, { "text": "Gaming" } ] },
+      { "type": "poll", "text": "Early bird or night owl?", "timeLimit": 15,
+        "answers": [ { "text": "Early bird" }, { "text": "Night owl" } ] },
+      { "type": "quiz", "text": "Bonus round: how many people are on this team?", "timeLimit": 20, "points": "none",
+        "answers": [ { "text": "Fewer than 5" }, { "text": "5 to 10", "correct": true }, { "text": "11 to 20" }, { "text": "More than 20" } ] }
+    ]
+  }
+]

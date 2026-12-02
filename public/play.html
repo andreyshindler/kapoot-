@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1733">
+  <title>Play · Kapoot!</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body { display: flex; flex-direction: column; min-height: 100dvh; }
+    .screen { min-height: 0; flex: 1; }
+  </style>
+</head>
+<body>
+  <div id="bar" class="player-bar" hidden>
+    <span id="bar-name"></span>
+    <span id="bar-progress" class="muted"></span>
+    <span class="score" id="bar-score">0</span>
+  </div>
+
+  <!-- Join -->
+  <section id="s-join" class="screen center">
+    <form id="join-form" class="stack" style="width:min(380px,100%); gap:18px" autocomplete="off">
+      <div data-logo class="logo-xl" style="justify-content:center"></div>
+      <input id="join-pin" class="input input-xl" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Game PIN" aria-label="Game PIN" required>
+      <input id="join-name" class="input input-xl" maxlength="16" placeholder="Nickname" aria-label="Nickname" required autocapitalize="words" enterkeyhint="go">
+      <button class="btn btn-pop btn-lg btn-block" type="submit">Let's go!</button>
+      <p id="join-title" class="muted" hidden></p>
+    </form>
+  </section>
+
+  <!-- Waiting -->
+  <section id="s-wait" class="screen center">
+    <div class="stack" style="align-items:center; gap:20px">
+      <div class="spinner" aria-hidden="true"></div>
+      <h1 id="wait-msg" class="big">You're in!</h1>
+      <p class="muted" id="wait-sub">Hang tight - the game will start soon.</p>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section id="s-intro" class="screen center">
+    <div class="stack" style="align-items:center; gap:18px; width:100%">
+      <span id="intro-num" class="muted big"></span>
+      <h1 id="intro-text" class="big"></h1>
+      <span id="intro-tag" class="streak"></span>
+      <div id="intro-progress" class="progress"><div></div></div>
+    </div>
+  </section>
+
+  <!-- Answer -->
+  <section id="s-answer" class="screen">
+    <div class="play-q"><div id="a-timer" class="timer small"><span></span></div><span id="a-text" class="t"></span></div>
+    <div id="a-answers" class="play-answers"></div>
+  </section>
+
+  <!-- Locked -->
+  <section id="s-locked" class="screen center">
+    <div class="stack" style="align-items:center; gap:20px">
+      <div class="spinner" aria-hidden="true"></div>
+      <h1 class="big">Answer locked in!</h1>
+      <p class="muted">Waiting for everyone else…</p>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="s-result" class="screen center result">
+    <div class="icon" id="r-icon" aria-hidden="true"></div>
+    <h1 id="r-title" class="huge"></h1>
+    <div id="r-points" class="points"></div>
+    <div id="r-streak" class="streak"></div>
+    <p id="r-correct" class="muted"></p>
+    <h2 id="r-rank" class="big"></h2>
+  </section>
+
+  <!-- Game over -->
+  <section id="s-over" class="screen center result">
+    <div class="icon" id="o-icon" aria-hidden="true"></div>
+    <h1 id="o-rank" class="huge"></h1>
+    <div id="o-score" class="points"></div>
+    <p id="o-correct" class="muted"></p>
+    <ol id="o-podium" class="board" style="width:min(380px,100%)"></ol>
+    <a class="btn btn-pop" href="/">Play another</a>
+  </section>
+
+  <!-- Gone (kicked / closed) -->
+  <section id="s-gone" class="screen center">
+    <div class="stack" style="align-items:center; gap:18px">
+      <div style="font-size:4rem" aria-hidden="true">👋</div>
+      <h1 id="gone-msg" class="big"></h1>
+      <a class="btn btn-pop" href="/">Back home</a>
+    </div>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/play.js"></script>
+</body>
+</html>

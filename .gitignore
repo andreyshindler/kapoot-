@@ -1,0 +1,4 @@
+node_modules/
+data/quizzes.json
+*.log
+.DS_Store

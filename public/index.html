@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kapoot!</title>
+  <meta name="description" content="Kapoot! - live quiz games for classrooms, teams and parties.">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="screen active center hero">
+    <div data-logo class="logo-xl"></div>
+    <p class="tagline">Live quiz games for classrooms, teams and parties. Fast answers score big.</p>
+
+    <form id="join" class="card join-card stack" autocomplete="off">
+      <label class="field" for="pin">Got a game PIN?</label>
+      <input id="pin" class="input input-xl" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Game PIN" aria-label="Game PIN" required>
+      <button class="btn btn-pop btn-lg btn-block" type="submit">Join game</button>
+    </form>
+
+    <nav class="links" aria-label="Main">
+      <a class="card link-card" href="/host">
+        <span class="emoji" aria-hidden="true">📺</span>
+        <h3>Host a game</h3>
+        <p>Pick a kapoot, put the PIN on a big screen and let everyone join from their phone.</p>
+      </a>
+      <a class="card link-card" href="/create">
+        <span class="emoji" aria-hidden="true">✏️</span>
+        <h3>Create a kapoot</h3>
+        <p>Build quizzes with multiple choice, true/false and polls. Add images and time limits.</p>
+      </a>
+      <a class="card link-card" href="/host#solo">
+        <span class="emoji" aria-hidden="true">🎯</span>
+        <h3>Practice solo</h3>
+        <p>Play any kapoot on your own at your own pace. Great for study and exam prep.</p>
+      </a>
+    </nav>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script>
+    K.$('#join').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pin = K.$('#pin').value.replace(/\D/g, '');
+      if (pin.length !== 6) return K.toast('A game PIN has 6 digits', true);
+      try {
+        await K.api('/games/' + pin);
+        location.href = '/play?pin=' + pin;
+      } catch (err) {
+        K.toast(err.message, true);
+      }
+    });
+  </script>
+</body>
+</html>

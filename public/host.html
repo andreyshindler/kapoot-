@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Host · Kapoot!</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" data-logo></a>
+    <div class="meta">
+      <span id="meta-title"></span>
+      <span id="meta-progress"></span>
+      <button id="btn-fullscreen" class="icon-btn" type="button" title="Full screen" aria-label="Toggle full screen">⛶</button>
+      <button id="btn-end" class="btn btn-ghost btn-sm" type="button" hidden>End game</button>
+    </div>
+  </header>
+
+  <!-- Library -->
+  <section id="s-library" class="screen">
+    <div class="wrap stack">
+      <div class="row">
+        <h1 class="big">Your kapoots</h1>
+        <span class="spacer"></span>
+        <a class="btn btn-pop" href="/create">+ New kapoot</a>
+      </div>
+      <p id="solo-hint" class="muted" hidden>Pick a kapoot and press <b>Solo</b> to practise on your own.</p>
+      <div id="library" class="library"></div>
+    </div>
+  </section>
+
+  <!-- Lobby -->
+  <section id="s-lobby" class="screen">
+    <div class="wrap stack" style="flex:1">
+      <div class="card lobby-head">
+        <div class="pin-box stack" style="gap:6px">
+          <span class="label">Join at <span id="join-host" class="url"></span> with Game PIN</span>
+          <span id="lobby-pin" class="pin"></span>
+        </div>
+        <div class="qr"><img id="lobby-qr" alt="QR code to join the game"></div>
+      </div>
+      <div class="row">
+        <span class="player-count"><b id="lobby-count">0</b> players</span>
+        <span class="spacer"></span>
+        <button id="btn-lock" class="btn btn-ghost btn-sm" type="button">🔓 Lock</button>
+        <button id="btn-start" class="btn btn-pop btn-lg" type="button" disabled>Start</button>
+      </div>
+      <div id="lobby-players" class="players"></div>
+      <p id="lobby-empty" class="muted" style="text-align:center">Waiting for players… (click a name to remove it)</p>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section id="s-intro" class="screen center">
+    <div class="stack" style="align-items:center; gap:24px; width:100%">
+      <span id="intro-num" class="muted big"></span>
+      <h1 id="intro-text" class="huge"></h1>
+      <span id="intro-tag" class="streak"></span>
+      <div id="intro-progress" class="progress"><div></div></div>
+    </div>
+  </section>
+
+  <!-- Question -->
+  <section id="s-question" class="screen">
+    <div class="wrap stack" style="flex:1; width:100%">
+      <div class="q-head"><div id="q-text" class="q-text"></div></div>
+      <div class="q-middle">
+        <div id="q-timer" class="timer"><span></span></div>
+        <div id="q-media" class="q-media"></div>
+        <div class="stat"><div id="q-count" class="n">0</div><div class="l">Answers</div></div>
+      </div>
+      <div id="q-answers" class="answers"></div>
+      <div class="row"><span class="spacer"></span><button id="btn-skip" class="btn btn-ghost" type="button">Skip ⏭</button></div>
+    </div>
+  </section>
+
+  <!-- Reveal -->
+  <section id="s-reveal" class="screen">
+    <div class="wrap stack" style="flex:1; width:100%">
+      <div class="q-head"><div id="r-text" class="q-text"></div></div>
+      <div id="r-chart" class="chart" style="margin-top:12px"></div>
+      <div id="r-answers" class="answers"></div>
+      <div class="row"><span id="r-summary" class="muted"></span><span class="spacer"></span><button class="btn btn-pop btn-lg next-btn" type="button">Next</button></div>
+    </div>
+  </section>
+
+  <!-- Leaderboard -->
+  <section id="s-leaderboard" class="screen">
+    <div class="wrap stack" style="flex:1; width:100%; align-items:center">
+      <h1 class="huge">Scoreboard</h1>
+      <ol id="lb-list" class="board"></ol>
+      <button class="btn btn-pop btn-lg next-btn" type="button">Next question</button>
+    </div>
+  </section>
+
+  <!-- Game over -->
+  <section id="s-over" class="screen">
+    <div class="wrap stack" style="width:100%">
+      <h1 class="huge" style="text-align:center">🏆 Podium</h1>
+      <div id="podium" class="podium"></div>
+      <div class="row" style="justify-content:center">
+        <button id="btn-csv" class="btn btn-good" type="button">⬇ Download results (CSV)</button>
+        <button id="btn-again" class="btn btn-pop" type="button">Play again</button>
+        <button id="btn-library" class="btn btn-ghost" type="button">Back to library</button>
+      </div>
+      <h2>Results</h2>
+      <div class="table-wrap"><table id="results"></table></div>
+    </div>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/host.js"></script>
+</body>
+</html>

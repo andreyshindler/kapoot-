@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create · Kapoot!</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" data-logo></a>
+    <div class="meta">
+      <a class="btn btn-ghost btn-sm" href="/host#library">My kapoots</a>
+    </div>
+  </header>
+
+  <main class="wrap stack">
+    <h1 id="heading" class="big">New kapoot</h1>
+    <div id="errors" class="card errors" hidden role="alert"></div>
+
+    <section class="card editor-head">
+      <label class="field">Title
+        <input id="title" class="input" maxlength="80" placeholder="e.g. Chapter 3 review">
+      </label>
+      <label class="field"><span>Description <span class="muted">(optional)</span></span>
+        <textarea id="description" class="input" rows="2" maxlength="300" placeholder="What is this kapoot about?"></textarea>
+      </label>
+    </section>
+
+    <div id="questions" class="stack"></div>
+
+    <div class="row" style="justify-content:center">
+      <button id="add-quiz" class="btn btn-pop" type="button">+ Multiple choice</button>
+      <button id="add-tf" class="btn" type="button">+ True / false</button>
+      <button id="add-poll" class="btn" type="button">+ Poll</button>
+    </div>
+  </main>
+
+  <div class="save-bar">
+    <label class="btn btn-ghost btn-sm" style="cursor:pointer">Import JSON<input id="import" type="file" accept="application/json,.json" hidden></label>
+    <button id="export" class="btn btn-ghost btn-sm" type="button">Export JSON</button>
+    <span class="spacer"></span>
+    <button id="save" class="btn btn-good" type="button">💾 Save</button>
+    <button id="save-host" class="btn btn-pop" type="button">Save &amp; go to library</button>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/create.js"></script>
+</body>
+</html>
