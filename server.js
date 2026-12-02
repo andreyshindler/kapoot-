@@ -21,6 +21,7 @@ function createServer({
   const games = new GameManager(io, { introMs });
 
   app.disable('x-powered-by');
+  app.get('/healthz', (req, res) => res.json({ ok: true, games: games.games.size }));
   app.use(express.json({ limit: '512kb' }));
   app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
 
@@ -155,10 +156,25 @@ function createServer({
 
 if (require.main === module) {
   const port = Number(process.env.PORT) || 3000;
-  const { server } = createServer();
+  const { server, io, games, store } = createServer();
   server.listen(port, () => {
     console.log(`Kapoot! is live on http://localhost:${port}`);
   });
+
+  // `docker stop` sends SIGTERM: finish pending quiz writes, then exit cleanly.
+  let stopping = false;
+  const shutdown = (signal) => {
+    if (stopping) return;
+    stopping = true;
+    console.log(`${signal} received, shutting down…`);
+    games.stop();
+    io.close();
+    server.close();
+    store.writing.finally(() => process.exit(0));
+    setTimeout(() => process.exit(0), 5000).unref();
+  };
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
 }
 
 module.exports = { createServer };

@@ -39,6 +39,69 @@ To play on phones in the same room, open the host screen with the server's LAN a
 
 The first time the app starts, it fills the library from `data/sample-quizzes.json`.
 
+## Deploy with Docker (VPS)
+
+```bash
+git clone <your-repo-url> kapoot && cd kapoot
+docker compose up -d --build
+docker compose ps          # should show "healthy" after a few seconds
+```
+
+- Quizzes are saved in the `kapoot-data` Docker volume (`/data` in the container), so they survive rebuilds and upgrades.
+- The container runs as a non-root user, restarts automatically (`restart: unless-stopped`) and has a health check at `/healthz`.
+- **Update** to the latest code: `git pull && docker compose up -d --build`. This ends any game that is running at that moment.
+- **Logs**: `docker compose logs -f kapoot`
+- **Back up quizzes**: `docker compose cp kapoot:/data/quizzes.json ./quizzes-backup.json`
+
+By default `docker-compose.yml` publishes the app only on `127.0.0.1:3000`, so a reverse proxy on the VPS can serve it over HTTPS. To test without a proxy, change the port line to `"3000:3000"` and open `http://<vps-ip>:3000`.
+
+### HTTPS with a reverse proxy
+
+Live games use **WebSockets**, so the proxy must forward `Upgrade` headers.
+
+**Caddy** (gets HTTPS certificates automatically). Put this in `/etc/caddy/Caddyfile`:
+
+```
+kapoot.example.com {
+    reverse_proxy 127.0.0.1:3000
+}
+```
+
+**nginx**:
+
+```nginx
+server {
+    server_name kapoot.example.com;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 1h;
+    }
+    # listen 443 ssl; ...  (e.g. add with: certbot --nginx -d kapoot.example.com)
+}
+```
+
+If the proxy runs as another container on a shared Docker network instead, drop the `ports:` section and proxy to `http://kapoot:3000`.
+
+> **Heads-up:** there are no user accounts yet. Anyone who can open the site can create, edit or delete quizzes. Before sharing the address publicly, put a password on the host-side paths. Players only need `/`, `/play`, `/api/games/*`, `/socket.io/*` and the static files, so they are not affected. With Caddy:
+>
+> ```
+> kapoot.example.com {
+>     @admin path /host* /create* /solo* /api/quizzes*
+>     basic_auth @admin {
+>         # generate the hash with: caddy hash-password
+>         teacher <paste-hash-here>
+>     }
+>     reverse_proxy 127.0.0.1:3000
+> }
+> ```
+
 ## Tests
 
 ```bash

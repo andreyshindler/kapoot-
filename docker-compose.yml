@@ -1,0 +1,18 @@
+services:
+  kapoot:
+    build: .
+    image: kapoot:latest
+    container_name: kapoot
+    restart: unless-stopped
+    environment:
+      - PORT=3000
+      # - KAPOOT_INTRO_MS=4000
+    ports:
+      # Behind a reverse proxy on the same VPS (recommended), keep it private:
+      - "127.0.0.1:3000:3000"
+      # To expose it directly instead, use:  - "3000:3000"
+    volumes:
+      - kapoot-data:/data
+
+volumes:
+  kapoot-data:
